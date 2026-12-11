@@ -1,34 +1,27 @@
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/lib/site";
+import { articles } from "@/content/learn";
+import { staticPages } from "@/content/pages";
+import { absoluteUrl } from "@/lib/site";
 
+/**
+ * Every canonical, indexable URL. URLs match each page's canonical tag exactly
+ * (homepage without a trailing slash). lastmod comes from content dates.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const pages = staticPages.map((page) => ({
+    url: absoluteUrl(page.path),
+    lastModified: page.updated,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
 
-  return [
-    {
-      url: siteUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/talk-to-founder`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/docs`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/pricing`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  const learn = articles.map((article) => ({
+    url: absoluteUrl(`/learn/${article.slug}`),
+    lastModified: article.updated,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...pages, ...learn];
 }

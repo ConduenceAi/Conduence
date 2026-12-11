@@ -1,23 +1,15 @@
-import type { Metadata } from "next";
-
 import { Nav } from "@/components/landing/Nav";
-import { absoluteUrl } from "@/lib/site";
+import { CTA } from "@/components/landing/Sections";
+import { pageMetadata } from "@/lib/site";
 
 const description =
-  "Explore research and perspectives on AI, trading, and trust in the Conduence reading library.";
+  "Outside research and essays on AI trading agents, prediction markets and the trust traders need before letting AI act for them, collected by Conduence.";
 
-export const metadata: Metadata = {
-  title: "Docs",
+export const metadata = pageMetadata({
+  title: "Reading list: research on AI, trading and trust",
   description,
-  alternates: {
-    canonical: absoluteUrl("/docs"),
-  },
-  openGraph: {
-    title: "Docs | CONDUENCE",
-    description,
-    url: absoluteUrl("/docs"),
-  },
-};
+  path: "/docs",
+});
 
 const articles = [
   {
@@ -103,6 +95,7 @@ export default function DocsPage() {
           </section>
         </div>
       </main>
+      <CTA />
     </>
   );
 }

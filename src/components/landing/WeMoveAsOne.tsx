@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
+
+import { useLandingReveal } from "./useLandingReveal";
 
 /* ============================================================
    WE MOVE AS ONE — statement + compounding timeline
@@ -25,7 +27,7 @@ const COMPOUNDING_STEPS = [
 
 export function WeMoveAsOne() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.35 });
+  const inView = useLandingReveal(sectionRef);
 
   return (
     <section
@@ -40,7 +42,7 @@ export function WeMoveAsOne() {
             <motion.h2
               className="w-full text-center text-[clamp(0.95rem,6vw,1.7rem)] font-normal leading-[1.15] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif] min-[720px]:text-display-lede min-[720px]:leading-[1.12]"
               aria-label="I am your reasoning and your perception, scaled past every limit"
-              initial={{ opacity: 0, y: 18 }}
+              initial={false}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
               transition={{ duration: 0.85, ease: EASE }}
             >
@@ -59,7 +61,7 @@ export function WeMoveAsOne() {
             </motion.h2>
             <motion.p
               className="mt-[clamp(0.85rem,1.6vw,1.15rem)] text-[clamp(0.8rem,1.1vw,0.95rem)] tracking-[0.08em] text-black/45 [font-family:var(--font-display),Georgia,serif]"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
             >
@@ -71,7 +73,7 @@ export function WeMoveAsOne() {
             {COMPOUNDING_STEPS.map((step, index) => (
               <motion.article
                 key={step.label}
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
                 transition={{ duration: 0.7, delay: 0.2 + index * 0.1, ease: EASE }}
                 className="border border-black/8 bg-white px-[clamp(0.95rem,1.8vw,1.35rem)] py-[clamp(1.1rem,2.2vw,1.65rem)] text-center"

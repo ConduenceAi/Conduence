@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
+
+import { useLandingReveal } from "./useLandingReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +20,7 @@ const CONTRAST = [
 
 export function SharedEdge() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.28 });
+  const inView = useLandingReveal(sectionRef);
 
   return (
     <section
@@ -33,7 +35,7 @@ export function SharedEdge() {
           <motion.h2
             className="mx-auto max-w-[min(36rem,100%)] text-[clamp(0.95rem,6vw,1.7rem)] font-normal leading-[1.15] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif] min-[720px]:mx-0 min-[720px]:text-display-lede min-[720px]:leading-[1.12] md:max-w-[48rem] xl:mx-auto xl:max-w-none"
             aria-label="You don't lose to better traders. You lose to the trades you never saw"
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
@@ -46,7 +48,7 @@ export function SharedEdge() {
 
           <motion.p
             className="text-body-large mx-auto mt-[clamp(1rem,2vw,1.5rem)] max-w-[min(42rem,100%)] leading-relaxed text-black/85 min-[720px]:mx-0 xl:mx-auto xl:max-w-[46rem]"
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
             transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
           >
@@ -62,7 +64,7 @@ export function SharedEdge() {
             {CONTRAST.map((block, index) => (
               <motion.article
                 key={block.title}
-                initial={{ opacity: 0, y: 22 }}
+                initial={false}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
                 transition={{ duration: 0.7, delay: 0.12 + index * 0.1, ease: EASE }}
                 className={`relative flex border-black/8 py-[clamp(2rem,4vw,3.5rem)] ${

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -11,7 +11,11 @@ import {
   featGraphSrc,
   featObservabilitySrc,
   featPaperSrc,
+  featureImageSrcSet,
 } from "@/lib/assets";
+
+import { useLandingInView } from "./useLandingInView";
+import { useLandingReveal } from "./useLandingReveal";
 
 type Pillar = {
   title: string;
@@ -23,45 +27,45 @@ type Pillar = {
 const pillars: Pillar[] = [
   {
     title: "Shape",
-    body: "Teach the system how you think. Share beliefs by voice, text, or build the mesh manually. Talk with agents the way you normally would, and they learn how you think and where you stand. Your mesh becomes the source agents read from, not a blank prompt each time.",
+    body: "Teach Conduence how you think, by text or voice. Your beliefs, preferences and causal views are saved to a memory graph that agents read on every run, so they start from where you stand instead of a blank prompt.",
     image: featGraphSrc,
-    alt: "Shape — teach Conduence how you think via voice, text, or manual mesh",
+    alt: "Shape: teach Conduence your views by text or voice and save them to a memory graph",
   },
   {
     title: "Brainstorm",
-    body: "Stress-test theses with agents that already know your perspective. Sharpen ideas against your mesh, challenge assumptions, and lock the versions that hold, so judgment compounds before capital moves.",
+    body: "Stress-test a thesis against your memory and live data: news, X posts, the web, Polymarket prices and smart-money wallets. Challenge assumptions and save the theses that hold, so judgment compounds before capital moves.",
     image: featBrainstormSrc,
-    alt: "Brainstorm — stress-test trading theses with agents that know your perspective",
+    alt: "Brainstorm: test a prediction market thesis against live news, X and Polymarket data",
   },
   {
     title: "Library",
-    body: "Browse every tool to see when to use it, what to set, what you get back, and how agents benefit, plus a Test playground. Monitor triggers you created, including which watcher is active, which events fired, and which runs they woke. Research Polymarket, Twitter/X, and recent news across markets, wallets, profiles, and detailed analysis before a thesis hardens.",
+    body: "Browse every research tool an agent can use: what it does, when to use it and what it returns. Give each agent the tools it needs for markets, news, X, wallets and the web. Market search and snapshots are free.",
     image: featExploreSrc,
-    alt: "Library — browse tools, monitor triggers, and research markets before a thesis hardens",
+    alt: "Library: the catalog of research tools Conduence agents can use",
   },
   {
-    title: "Agent Studio",
-    body: "Create an orchestrator, then load it out with tools for markets, news, wallets, and X, triggers that wake it when conditions hit, and graphs in priority order. Drag to reorder so P1 is consulted first, including your Mind Mesh. Agents also run with time awareness, so belief validity from your mesh stays temporally coherent. No code. Compose the loadout and go.",
+    title: "Agents",
+    body: "Create an agent with plain-language instructions, then give it memory graphs in priority order, research tools, triggers that wake it on news, X, wallet or market events, and risk limits. Agents are time-aware, so expired beliefs drop out before they decide. No code.",
     image: featCanvasSrc,
-    alt: "Agent Studio — compose orchestrators with tools, triggers, and priority graphs without code",
+    alt: "Agents: set instructions, memory graphs, tools, triggers and risk limits without code",
   },
   {
-    title: "Retrace",
-    body: "On each agent, open Trace for every run. See step latency, what was looked up, what came back, what failed or returned unusable output, and whether evidence supported or contradicted the thesis. Open vs skipped markets, entry thesis, and exit plan sit in one place, so you can debug the decision path instead of guessing.",
+    title: "Trace",
+    body: "Open any agent run to see each tool call with its latency and errors, the evidence for and against the thesis, the markets it opened and skipped, and the entry thesis and exit plan. Debug the decision path instead of guessing.",
     image: featObservabilitySrc,
-    alt: "Retrace — inspect every agent run including latency, evidence, thesis, and exit plan",
+    alt: "Trace: inspect every agent run, from tool calls and evidence to the exit plan",
   },
   {
-    title: "Connectors",
-    body: "Want full control over every agent decision? Connect Telegram or Discord and verify each decision before it executes. Or wire in the tools you already use daily to monitor and control agents from where you already work. Your judgment stays in the loop when you want it.",
+    title: "Alerts",
+    body: "Get Telegram alerts when a trigger fires, when an agent opens, adjusts or closes a position, and when an order is rejected. Pause an agent, edit its take-profit and stop-loss, or close a position yourself at any time.",
     image: featConnectorsSrc,
-    alt: "Connectors — Telegram, Discord, and daily tools so your judgment stays in the loop",
+    alt: "Alerts: Telegram messages when agents act, with pause and close controls in the app",
   },
   {
-    title: "Simulator",
-    body: "Deploy agents in Paper mode against live market data without risking capital. Validate edge, inspect open and skipped markets and P&L, tune tools, triggers, and graphs, then go live when the path looks right.",
+    title: "Paper mode",
+    body: "Run agents on live Polymarket prices with simulated money and a 1% round-trip cost, so churn is not free. Check open and skipped markets and P&L, tune triggers and limits, then go live when the path looks right.",
     image: featPaperSrc,
-    alt: "Simulator — paper-trade agents against live market data before going live",
+    alt: "Paper mode: simulated trades and P&L on live Polymarket prices before going live",
   },
 ];
 
@@ -88,10 +92,13 @@ function PillarImage({ pillar, className }: { pillar: Pillar; className: string 
       />
       <img
         src={pillar.image}
+        srcSet={featureImageSrcSet(pillar.image)}
+        sizes="(min-width: 768px) min(52vw, 46rem), 92vw"
         alt={pillar.alt}
         loading="lazy"
-        width={1280}
-        height={720}
+        decoding="async"
+        width={1536}
+        height={1024}
         className="absolute inset-0 h-full w-full max-w-full object-contain p-[clamp(0.6rem,1.5vw,1rem)]"
       />
       {CORNERS.map((pos) => (
@@ -104,9 +111,34 @@ function PillarImage({ pillar, className }: { pillar: Pillar; className: string 
   );
 }
 
+function MobilePillarCard({ pillar }: { pillar: Pillar }) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useLandingReveal(ref);
+
+  return (
+    <motion.article
+      ref={ref}
+      initial={false}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+      transition={{ duration: 0.65, ease: EASE }}
+      className="mr-[5px] mb-[5px] border-[2.5px] border-[#140206] bg-white text-[#140206] shadow-[5px_5px_0_0_#140206]"
+    >
+      <div className="px-[clamp(1rem,4.5vw,1.375rem)] pt-[clamp(1.1rem,4.5vw,1.5rem)] pb-[clamp(1.25rem,5vw,1.75rem)]">
+        <h3 className="text-center text-heading-block font-bold leading-[1.1] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif]">
+          {pillar.title}
+        </h3>
+        <p className="text-body-fluid mt-3 break-words leading-relaxed text-black/85">
+          {pillar.body}
+        </p>
+        <PillarImage pillar={pillar} className="mt-[clamp(1.1rem,4.5vw,1.5rem)] aspect-[16/11]" />
+      </div>
+    </motion.article>
+  );
+}
+
 export function Pillars() {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { amount: 0.45 });
+  const isInView = useLandingInView(sectionRef, { amount: 0.45, fallback: false });
   const isInViewRef = useRef(false);
   const hasActivatedRef = useRef(false);
 
@@ -137,8 +169,12 @@ export function Pillars() {
     const mq = window.matchMedia("(min-width: 768px)");
     const sync = () => setIsDesktop(mq.matches);
     sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    if (typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", sync);
+      return () => mq.removeEventListener("change", sync);
+    }
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
   }, []);
 
   useEffect(() => {
@@ -232,7 +268,7 @@ export function Pillars() {
                   >
                     <span
                       className={`font-mono text-[clamp(0.7rem,2.3cqw,0.8rem)] tracking-[0.2em] transition-colors ${
-                        isActive ? "text-black" : "text-black/35"
+                        isActive ? "text-black" : "text-black/55"
                       }`}
                     >
                       {String(i + 1).padStart(2, "0")}
@@ -268,24 +304,7 @@ export function Pillars() {
           {/* Mobile — stacked feature cards */}
           <div className="mt-[clamp(1.75rem,6vw,2.5rem)] flex flex-col gap-[clamp(1.25rem,5vw,1.75rem)] md:hidden">
             {pillars.map((pillar) => (
-              <motion.article
-                key={pillar.title}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.65, ease: EASE }}
-                className="mr-[5px] mb-[5px] border-[2.5px] border-[#140206] bg-white text-[#140206] shadow-[5px_5px_0_0_#140206]"
-              >
-                <div className="px-[clamp(1rem,4.5vw,1.375rem)] pt-[clamp(1.1rem,4.5vw,1.5rem)] pb-[clamp(1.25rem,5vw,1.75rem)]">
-                  <h3 className="text-center text-heading-block font-bold leading-[1.1] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif]">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-body-fluid mt-3 break-words leading-relaxed text-black/85">
-                    {pillar.body}
-                  </p>
-                  <PillarImage pillar={pillar} className="mt-[clamp(1.1rem,4.5vw,1.5rem)] aspect-[16/11]" />
-                </div>
-              </motion.article>
+              <MobilePillarCard key={pillar.title} pillar={pillar} />
             ))}
           </div>
         </div>

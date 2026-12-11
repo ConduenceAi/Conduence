@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
+
+import { useLandingReveal } from "./useLandingReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -53,14 +55,14 @@ const BACKERS = [
 
 export function BackedBy() {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useLandingReveal(ref);
 
   return (
     <motion.section
       ref={ref}
       aria-label="Backed by"
       className="relative w-full border-y border-black/8 bg-white px-[5%] py-[3px] text-black sm:py-[clamp(0.9rem,2vw,1.25rem)]"
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={inView ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 0.7, ease: EASE }}
     >

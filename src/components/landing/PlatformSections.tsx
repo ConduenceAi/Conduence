@@ -1,4 +1,5 @@
 import { ConduenceProblem } from "@/components/landing/ConduenceProblem";
+import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Pillars } from "@/components/landing/Pillars";
 import { Reasoning } from "@/components/landing/Sections";
 import { SharedEdge } from "@/components/landing/SharedEdge";
@@ -12,6 +13,7 @@ export function PlatformSections() {
     <div className="relative w-full bg-white">
       <SharedEdge />
       <ConduenceProblem />
+      <HowItWorks />
       <Reasoning />
       <UnfairAdvantage />
       {/* <MarketBrief /> */}

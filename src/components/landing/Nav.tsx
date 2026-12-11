@@ -69,7 +69,7 @@ export function Nav() {
           href="/"
           onClick={onLogoClick}
           className="flex h-12 items-center px-4 sm:px-5"
-          aria-label="CONDUENCE home"
+          aria-label="Conduence home"
         >
           <span className="relative block h-[13px] w-[147px] overflow-hidden">
             <img
@@ -80,6 +80,17 @@ export function Nav() {
               style={{ height: 46.7, width: 186.85, left: -20, top: -16.9 }}
             />
           </span>
+        </Link>
+
+        <Link
+          href="/learn"
+          aria-current={pathname.startsWith("/learn") ? "page" : undefined}
+          className={cn(
+            "hidden items-center border-l-[2.5px] border-[#140206] px-3.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none min-[720px]:flex sm:px-4 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]",
+            pathname.startsWith("/learn") && "bg-[#f4f1ea]",
+          )}
+        >
+          Learn
         </Link>
 
         <Link
@@ -157,6 +168,14 @@ export function Nav() {
             open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-1 scale-[0.98] opacity-0",
           )}
         >
+          <Link
+            href="/learn"
+            aria-current={pathname.startsWith("/learn") ? "page" : undefined}
+            className={mobileLinkClass}
+            onClick={() => setOpen(false)}
+          >
+            Learn
+          </Link>
           <Link
             href="/docs"
             aria-current={pathname === "/docs" ? "page" : undefined}

@@ -3,7 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { siteTagline, siteUrl } from "@/lib/site";
+import { homeTitle, ogImage, siteDescription, siteName, siteUrl } from "@/lib/site";
 
 import { Providers } from "./providers";
 import "./globals.css";
@@ -22,25 +22,27 @@ const display = Playfair_Display({
   display: "swap",
 });
 
-const ogImage = {
-  url: "/og.jpg",
-  width: 1024,
-  height: 570,
-  alt: "CONDUENCE. Your edge. Running on agents",
-};
-
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: siteName,
   title: {
-    default: "CONDUENCE",
-    template: "%s | CONDUENCE",
+    default: homeTitle,
+    template: `%s | ${siteName}`,
   },
-  description: siteTagline,
+  description: siteDescription,
+  category: "finance",
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
   icons: {
     // SVG follows system/browser light|dark theme. PNGs are fallbacks for older clients.
@@ -70,18 +72,18 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "CONDUENCE. Your edge, running on agents",
-    description: siteTagline,
+    title: homeTitle,
+    description: siteDescription,
     type: "website",
     url: siteUrl,
-    siteName: "CONDUENCE",
+    siteName,
     locale: "en_US",
     images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CONDUENCE. Your edge, running on agents",
-    description: siteTagline,
+    title: homeTitle,
+    description: siteDescription,
     images: [ogImage.url],
   },
   ...(googleVerification

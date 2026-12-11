@@ -1,7 +1,9 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
+
+import { useLandingReveal } from "./useLandingReveal";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,7 +24,7 @@ const METRICS = [
 
 export function UnfairAdvantage() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const inView = useLandingReveal(sectionRef);
 
   return (
     <section
@@ -34,7 +36,7 @@ export function UnfairAdvantage() {
       <div className="relative mx-auto w-full max-w-[1100px]">
         <div className="flex flex-col items-stretch gap-[clamp(1.75rem,4vw,2.5rem)] lg:flex-row lg:items-center lg:gap-[clamp(3.5rem,6vw,5.5rem)]">
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={false}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.8, ease: EASE }}
             className="lg:shrink-0"
@@ -45,7 +47,7 @@ export function UnfairAdvantage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={false}
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.8, delay: 0.08, ease: EASE }}
             className="w-full lg:min-w-0 lg:flex-1"
@@ -54,7 +56,7 @@ export function UnfairAdvantage() {
               {METRICS.map((metric, index) => (
                 <motion.article
                   key={metric.value}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={false}
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                   transition={{ duration: 0.65, delay: 0.18 + index * 0.1, ease: EASE }}
                   className={[

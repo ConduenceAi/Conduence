@@ -1,17 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function Error({ error }: { error: Error & { digest?: string } }) {
   useEffect(() => {
     console.error(error);
     reportLovableError(error, { boundary: "next_error_boundary" });
@@ -28,17 +21,20 @@ export default function Error({
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={reset}
+            type="button"
+            onClick={() => window.location.reload()}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
           </button>
-          <Link
+          {/* Use a document navigation to recover from failed client-side navigation. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
-          </Link>
+          </a>
         </div>
       </div>
     </div>

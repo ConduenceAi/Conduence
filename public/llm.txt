@@ -1,8 +1,7 @@
-# CONDUENCE — LLM discovery pointer
+# Conduence: pointer for AI agents
 
-For the full LLM-oriented site summary, use:
-
-https://conduence.xyz/llms.txt
+The LLM-oriented site summary lives at https://conduence.xyz/llms.txt
+The full site content in one Markdown file: https://conduence.xyz/llms-full.txt
 
 Canonical site: https://conduence.xyz
 Sitemap: https://conduence.xyz/sitemap.xml

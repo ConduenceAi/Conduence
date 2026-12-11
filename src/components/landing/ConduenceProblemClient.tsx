@@ -167,8 +167,7 @@ function RunDiagram({
       className={`run-svg run-svg--${orient}`}
       viewBox={VIEW[orient]}
       data-mode={scene.omni ? "conduence" : "elsewhere"}
-      role="img"
-      aria-label={RUN_COPY[scene.mode]}
+      aria-hidden="true"
     >
       <defs>
         <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -407,7 +406,7 @@ export function ConduenceProblemClient() {
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver !== "function") {
       const frame = requestAnimationFrame(() => {
         timeRef.current = ELSEWHERE_LEN;
         setScript(scriptFor("elsewhere", "elsewhere"));
@@ -527,6 +526,11 @@ export function ConduenceProblemClient() {
       <p className="lede lede--lg">
         The gap between institutions and retail traders is not talent, it's Infrastructure.
       </p>
+      {/* Text version of the animated diagram for screen readers, crawlers and AI agents. */}
+      <div className="sr-only">
+        <p>{RUN_COPY.elsewhere}</p>
+        <p>{RUN_COPY.conduence}</p>
+      </div>
       <div className="run-cells">
         <div className="run-stage" ref={stageRef}>
           <div className="run-toolbar">

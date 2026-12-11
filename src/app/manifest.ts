@@ -4,8 +4,8 @@ import { siteTagline } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "CONDUENCE",
-    short_name: "CONDUENCE",
+    name: "Conduence",
+    short_name: "Conduence",
     description: siteTagline,
     start_url: "/",
     display: "standalone",

@@ -4,6 +4,7 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 import { logoWhiteSrc } from "@/lib/assets";
 import { CubeAssembly } from "@/components/landing/CubeAssembly";
+import { FooterLinks } from "@/components/landing/FooterLinks";
 import { SocialLinks } from "@/components/landing/SocialLinks";
 
 /* ============================================================
@@ -39,9 +40,7 @@ export function Reasoning() {
             Agents and Humans
           </h2>
 
-          <div className="relative mx-auto mt-[clamp(1.5rem,3vw,2rem)] w-full max-w-[min(34rem,100%)] max-lg:-mb-[52%] lg:mx-0">
-            <CubeAssembly className="aspect-[13/16] w-full min-h-[clamp(16rem,55vw,28rem)]" />
-          </div>
+          <CubeAssembly />
         </div>
 
         {/* Right half — feature texts */}
@@ -125,7 +124,7 @@ export function CTA() {
           <span className="text-[#48A8D0]">Not against them</span>
         </h2>
         <p className="text-body-large mx-auto mt-[clamp(1.25rem,3vw,2rem)] max-w-xl text-white/72">
-          CONDUENCE is in private beta. Join the waitlist for early access to the Agent Studio.
+          Conduence is in private beta. Join the waitlist for early access to trading agents.
         </p>
         <form
           className="mx-auto mt-[clamp(1.5rem,3.5vw,2.5rem)] flex max-w-md flex-col gap-3 sm:flex-row"
@@ -159,13 +158,16 @@ export function CTA() {
       </div>
 
       <div className="mt-[clamp(2.5rem,6vw,4rem)] w-full leading-none sm:mt-auto">
+        <div className="pt-[clamp(2rem,5vw,3.5rem)]">
+          <FooterLinks />
+        </div>
         <SocialLinks className="mb-[clamp(1.75rem,5vw,3.25rem)] pt-[clamp(2rem,5vw,3.5rem)]" />
         <div className="-mx-[clamp(1rem,4vw,1.5rem)] w-[calc(100%+2*clamp(1rem,4vw,1.5rem))]">
           <div className="overflow-hidden p-[5px] min-[720px]:hidden">
             <div className="relative w-full overflow-hidden" style={{ aspectRatio: "1886 / 166" }}>
               <img
                 src={logoWhiteSrc}
-                alt="CONDUENCE"
+                alt="Conduence"
                 draggable={false}
                 className="absolute max-w-none select-none"
                 style={{
@@ -181,7 +183,7 @@ export function CTA() {
             <div className="relative w-full overflow-hidden" style={{ aspectRatio: "6.936 / 1" }}>
               <img
                 src={logoWhiteSrc}
-                alt="CONDUENCE"
+                alt="Conduence"
                 draggable={false}
                 className="absolute max-w-none select-none"
                 style={{

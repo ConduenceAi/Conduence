@@ -1,64 +1,59 @@
-import { absoluteUrl, siteTagline, siteUrl, socialProfiles } from "@/lib/site";
+import {
+  absoluteUrl,
+  contactEmail,
+  siteDescription,
+  siteName,
+  siteUrl,
+  socialProfiles,
+} from "@/lib/site";
 
-const SITE_NAME = "CONDUENCE";
-const SITE_DESCRIPTION = siteTagline;
+export const organizationId = `${siteUrl}/#organization`;
+export const websiteId = `${siteUrl}/#website`;
 
-export function JsonLd() {
-  const organization = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: siteUrl,
-    // 720x720 brand mark (Google Logo rich result requires >= 112x112)
-    logo: absoluteUrl("/images/brand_logo.png"),
-    email: "contact@conduence.xyz",
-    description: SITE_DESCRIPTION,
-    sameAs: socialProfiles.map((profile) => profile.href),
-  };
-
-  const website = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: siteUrl,
-    description: SITE_DESCRIPTION,
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: siteUrl,
-    },
-  };
-
-  const softwareApplication = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SITE_NAME,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: siteUrl,
-    description: SITE_DESCRIPTION,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Private beta waitlist",
-    },
-  };
-
+/** Renders one JSON-LD script. `<` is escaped so text can never close the tag. */
+export function JsonLdScript({ data }: { data: object }) {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplication) }}
-      />
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+/** Organization + WebSite, on every page. Page-specific schema lives with each page. */
+export function JsonLd() {
+  return (
+    <JsonLdScript
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: siteName,
+            url: siteUrl,
+            // 720x720 brand mark (Google's logo guideline needs >= 112x112).
+            logo: {
+              "@type": "ImageObject",
+              url: absoluteUrl("/images/brand_logo.png"),
+              width: 720,
+              height: 720,
+            },
+            email: contactEmail,
+            description: siteDescription,
+            sameAs: socialProfiles.map((profile) => profile.href),
+          },
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            name: siteName,
+            url: siteUrl,
+            description: siteDescription,
+            inLanguage: "en",
+            publisher: { "@id": organizationId },
+          },
+        ],
+      }}
+    />
   );
 }
