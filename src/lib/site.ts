@@ -15,8 +15,21 @@ export const siteName = "Conduence";
 export const siteTagline =
   "AI trading agents for Polymarket and prediction markets. Teach Conduence how you think, and its agents act on news and market events within your rules.";
 
-/** Homepage <title>: 50–60 characters, keyword first, brand last. */
-export const homeTitle = "AI Trading Agents for Prediction Markets | Conduence";
+/**
+ * Homepage <title>, 50–60 characters. Brand first: Google folds the bare query
+ * "conduence" into "Conduent", so the homepage has to lead with the exact name.
+ */
+export const homeTitle = "Conduence: AI Trading Agents for Prediction Markets";
+
+/** Other names people and search engines use for Conduence (schema.org alternateName). */
+export const siteAlternateNames = ["Conduence AI", "ConduenceAI", "conduence.xyz"];
+
+/**
+ * Entity disambiguation (schema.org disambiguatingDescription). Search engines
+ * treat "conduence" as a misspelling of Conduent; this says plainly they differ.
+ */
+export const siteDisambiguation =
+  "Conduence (conduence.xyz) is an AI trading agent platform for Polymarket and prediction markets. It is not Conduent Inc., the business services company, and not Atlassian Confluence.";
 
 /** Default meta description: 120–160 characters. */
 export const siteDescription =
@@ -40,11 +53,21 @@ export function getSiteUrl(): string {
 
 export const siteUrl = getSiteUrl();
 
-/** Official profiles only. Add X or YouTube here once the account is confirmed. */
+/** Official profiles shown as footer icons. Add X or YouTube once the account is confirmed. */
 export const socialProfiles = [
   { label: "Telegram", href: "https://t.me/conduencehq" },
   { label: "Discord", href: "https://discord.gg/BK7x57P5r" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/conduenceai" },
+] as const;
+
+/**
+ * Every official profile, for schema.org `sameAs` and llms.txt. Each one should
+ * name "Conduence" and link back to https://conduence.xyz, so search engines
+ * can tie them into one entity.
+ */
+export const entityProfiles = [
+  ...socialProfiles,
+  { label: "GitHub", href: "https://github.com/ConduenceAi" },
 ] as const;
 
 /** Absolute URL for a site path. The homepage is `https://conduence.xyz` (no trailing slash), matching the canonical tag. */

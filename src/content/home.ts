@@ -63,6 +63,11 @@ export const homeFaq: Faq[] = [
       "Signing in gives you $20 of credits for 7 days, and approved agent access adds $100. After that you top up from $5 and pay only for what you run. There is no monthly fee and no cut of your trades. [Pricing](/pricing).",
   },
   {
+    question: "Is Conduence related to Conduent?",
+    answer:
+      "No. Conduence (conduence.xyz) is an independent AI trading agent platform for prediction markets. It has no connection to Conduent Inc., the business services company, or to Atlassian Confluence.",
+  },
+  {
     question: "Does Conduence guarantee profits?",
     answer:
       "No. Agents can and do lose money, and prediction market positions can go to zero. Start in paper mode and set limits you are comfortable losing within.",

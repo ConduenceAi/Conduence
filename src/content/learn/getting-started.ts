@@ -63,6 +63,7 @@ export const whatIsConduence: Article = {
         {
           type: "ul",
           items: [
+            "**Conduent**, the New Jersey business services company. Search engines often treat \"Conduence\" as a misspelling of it; the two are unrelated.",
             "**Confluence by Atlassian**, the team wiki. Different spelling, different product.",
             "**\"Confluence\" in technical analysis**, where several signals line up on one price level. Conduence is a product name, not a trading pattern.",
             "**Copy-trading tools**, which mirror another wallet's trades. Conduence agents act on your own views and rules. Following a wallet is possible only as one input, through a wallet trigger.",
@@ -82,6 +83,11 @@ export const whatIsConduence: Article = {
     },
   ],
   faq: [
+    {
+      question: "Is Conduence related to Conduent?",
+      answer:
+        "No. Conduence (conduence.xyz) is an independent AI trading agent platform for prediction markets. It has no connection to Conduent Inc., the business services company.",
+    },
     {
       question: "Is Conduence a Polymarket trading bot?",
       answer:

@@ -2,7 +2,7 @@ import { homeFaq, howItWorksSteps } from "@/content/home";
 import { articles, learnCategories } from "@/content/learn";
 import { articleToMarkdown, faqToMarkdown, toMarkdownInline } from "@/content/markdown";
 import { staticPages } from "@/content/pages";
-import { absoluteUrl, appUrls, contactEmail, siteName, socialProfiles } from "@/lib/site";
+import { absoluteUrl, appUrls, contactEmail, entityProfiles, siteName } from "@/lib/site";
 
 /**
  * llms.txt (https://llmstxt.org) and llms-full.txt, generated from the same
@@ -22,7 +22,7 @@ export const keyFacts = [
   "Custody: live money sits in a custodial Polymarket Deposit Wallet operated through Privy. Only Conduence's control plane signs orders; agents never hold keys. There is no key export; pUSD can be withdrawn to one bound address.",
   "Access and pricing: private beta. Guests can use Brainstorm. Signing in gives $20 of credits valid for 7 days; approved agent access adds $100. After that, pay as you go from $5 in Conduence Points (1 CP = $0.005). No monthly fee and no cut of trades.",
   "Alerts: optional Telegram alerts for trigger firings, opened/adjusted/closed positions and rejected orders. The Telegram bot is read-only.",
-  "Not to be confused with Atlassian Confluence (a team wiki) or \"confluence\" in technical analysis.",
+  "Not to be confused with Conduent Inc. (an unrelated business services company), Atlassian Confluence (a team wiki) or \"confluence\" in technical analysis.",
   "Conduence does not guarantee profits. Agents can lose money.",
 ];
 
@@ -61,7 +61,7 @@ export function buildLlmsTxt(): string {
   lines.push(`- [Full text of every page above](${absoluteUrl("/llms-full.txt")}): All Learn guides, the homepage FAQ and key facts in one Markdown file.`);
   lines.push(`- [Sitemap](${absoluteUrl("/sitemap.xml")}): Every indexable URL with last-modified dates.`);
   lines.push(`- [Terms of service](${appUrls.terms}) and [privacy policy](${appUrls.privacy}).`);
-  lines.push(`- Contact: ${contactEmail}. Official profiles: ${socialProfiles.map((profile) => `[${profile.label}](${profile.href})`).join(", ")}.`);
+  lines.push(`- Contact: ${contactEmail}. Official profiles: ${entityProfiles.map((profile) => `[${profile.label}](${profile.href})`).join(", ")}.`);
   lines.push("");
   return lines.join("\n");
 }

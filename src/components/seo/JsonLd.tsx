@@ -1,10 +1,12 @@
 import {
   absoluteUrl,
   contactEmail,
+  entityProfiles,
+  siteAlternateNames,
   siteDescription,
+  siteDisambiguation,
   siteName,
   siteUrl,
-  socialProfiles,
 } from "@/lib/site";
 
 export const organizationId = `${siteUrl}/#organization`;
@@ -31,6 +33,8 @@ export function JsonLd() {
             "@type": "Organization",
             "@id": organizationId,
             name: siteName,
+            alternateName: siteAlternateNames,
+            disambiguatingDescription: siteDisambiguation,
             url: siteUrl,
             // 720x720 brand mark (Google's logo guideline needs >= 112x112).
             logo: {
@@ -41,12 +45,14 @@ export function JsonLd() {
             },
             email: contactEmail,
             description: siteDescription,
-            sameAs: socialProfiles.map((profile) => profile.href),
+            sameAs: entityProfiles.map((profile) => profile.href),
           },
           {
             "@type": "WebSite",
             "@id": websiteId,
+            // Google reads name + alternateName here for the site name shown in results.
             name: siteName,
+            alternateName: siteAlternateNames,
             url: siteUrl,
             description: siteDescription,
             inLanguage: "en",

@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "email:reply": "node scripts/reply-to-email.mjs"
+    "email:reply": "node scripts/reply-to-email.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "allowScripts": {
     "sharp": true,
     "unrs-resolver": true
   },
-
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
