@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 
-import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
+import { GoogleTagManager } from "@/components/seo/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeTitle, ogImage, siteDescription, siteName, siteUrl } from "@/lib/site";
 
@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${sans.variable} ${display.variable}`}>
         <JsonLd />
-        <GoogleAnalytics />
+        <GoogleTagManager />
         <Providers>{children}</Providers>
       </body>
     </html>
