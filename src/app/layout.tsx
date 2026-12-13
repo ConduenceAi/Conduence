@@ -94,9 +94,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <GoogleTagManager />
+      </head>
       <body className={`${sans.variable} ${display.variable}`}>
         <JsonLd />
-        <GoogleTagManager />
         <Providers>{children}</Providers>
       </body>
     </html>
