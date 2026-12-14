@@ -5,8 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { logoBlackSrc } from "@/lib/assets";
+import type { Account } from "@/lib/account";
 import { APP_LOGIN_URL, APP_GUEST_URL } from "@/lib/login";
+import { useAccount } from "@/lib/useAccount";
 import { cn } from "@/lib/utils";
+
+function accountLabel(account: Account): string {
+  return account.name.split(/\s+/)[0] || account.email.split("@")[0];
+}
+
+function accountInitial(account: Account): string {
+  return (account.name || account.email).charAt(0).toUpperCase();
+}
 
 const mobileLinkClass =
   "flex h-11 items-center px-4 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-black/[0.04] focus-visible:bg-black/[0.04] focus-visible:outline-none [font-family:var(--font-ui),system-ui,sans-serif]";
@@ -17,6 +27,7 @@ export function Nav() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const account = useAccount();
 
   const onLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
@@ -113,12 +124,28 @@ export function Nav() {
       </nav>
 
       <div className="pointer-events-auto relative hidden w-fit items-stretch border-[2.5px] border-[#140206] bg-white text-[#140206] shadow-[5px_5px_0_0_#140206] min-[720px]:absolute min-[720px]:right-4 min-[720px]:top-0 min-[720px]:ml-0 min-[720px]:inline-flex min-[960px]:right-[20vw]">
-        <a
-          href={APP_LOGIN_URL}
-          className="flex h-12 items-center px-4 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none sm:px-5 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]"
-        >
-          Login
-        </a>
+        {account ? (
+          <a
+            href={APP_GUEST_URL}
+            title={`Signed in as ${account.email}`}
+            className="flex h-12 items-center gap-2.5 px-4 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none sm:px-5 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]"
+          >
+            <span
+              aria-hidden
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#140206] text-[11px] font-semibold tracking-normal text-white"
+            >
+              {accountInitial(account)}
+            </span>
+            <span className="max-w-[9rem] truncate">{accountLabel(account)}</span>
+          </a>
+        ) : (
+          <a
+            href={APP_LOGIN_URL}
+            className="flex h-12 items-center px-4 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none sm:px-5 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]"
+          >
+            Login
+          </a>
+        )}
         <a
           href={APP_GUEST_URL}
           className="flex h-12 items-center border-l-[2.5px] border-[#140206] bg-[#48A8D0] px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#140206] transition-colors hover:bg-[#3b96bc] focus-visible:bg-[#3b96bc] focus-visible:outline-none sm:px-5 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]"
@@ -187,9 +214,20 @@ export function Nav() {
           <Link href="/pricing" className={mobileLinkClass} onClick={() => setOpen(false)}>
             Pricing
           </Link>
-          <a href={APP_LOGIN_URL} className={mobileLinkClass} onClick={() => setOpen(false)}>
-            Login
-          </a>
+          {account ? (
+            <a
+              href={APP_GUEST_URL}
+              title={`Signed in as ${account.email}`}
+              className={mobileLinkClass}
+              onClick={() => setOpen(false)}
+            >
+              <span className="max-w-[14rem] truncate">{accountLabel(account)}</span>
+            </a>
+          ) : (
+            <a href={APP_LOGIN_URL} className={mobileLinkClass} onClick={() => setOpen(false)}>
+              Login
+            </a>
+          )}
           <a href={APP_GUEST_URL} className={mobileLinkClass} onClick={() => setOpen(false)}>
             Launch app
           </a>

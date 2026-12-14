@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 
+import { GoogleOneTap } from "@/components/GoogleOneTap";
 import { GoogleTagManager } from "@/components/seo/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { homeTitle, ogImage, siteDescription, siteName, siteUrl } from "@/lib/site";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${sans.variable} ${display.variable}`}>
         <JsonLd />
+        <GoogleOneTap />
         <Providers>{children}</Providers>
       </body>
     </html>
