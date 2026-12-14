@@ -1,0 +1,19 @@
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+Content-Length: 15129
+Connection: keep-alive
+Date: Mon, 14 Dec 2026 06:11:36 GMT
+ETag: "1s6cu4yzb3bo5"
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+Vary: Accept-Encoding
+X-Cache: Error from cloudfront
+Via: 1.1 814a3a374ba48e9f7a44669fa317654c.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: BOM78-P3
+Alt-Svc: h3=":443"; ma=86400
+X-Amz-Cf-Id: f_31t8fNPEwxAar5MNQUGMYHdaU6XFy99ISPwoVoNFC6pRT3dKPmog==
+
