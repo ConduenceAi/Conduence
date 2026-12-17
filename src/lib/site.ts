@@ -11,9 +11,13 @@ const DEFAULT_SITE_URL = "https://conduence.xyz";
  */
 export const siteName = "Conduence";
 
-/** Short brand line, shown under the hero heading. */
+/**
+ * The tagline, word for word wherever Conduence is described (hero, manifest,
+ * SoftwareApplication schema, llms.txt, the "What is Conduence?" answer).
+ * Keep every copy identical; `siteDescription` is its short form for meta tags.
+ */
 export const siteTagline =
-  "AI trading agents for Polymarket and prediction markets. Teach Conduence how you think, and its agents act on news and market events within your rules.";
+  "Conduence is an AI workspace for prediction market traders. Teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade on news and market events, in paper or live mode, within limits you set.";
 
 /**
  * Homepage <title>, 50–60 characters. Brand first: Google folds the bare query
@@ -31,9 +35,9 @@ export const siteAlternateNames = ["Conduence AI", "ConduenceAI", "conduence.xyz
 export const siteDisambiguation =
   "Conduence (conduence.xyz) is an AI trading agent platform for Polymarket and prediction markets. It is not Conduent Inc., the business services company, and not Atlassian Confluence.";
 
-/** Default meta description: 120–160 characters. */
+/** Default meta description: the tagline cut to 120–160 characters. */
 export const siteDescription =
-  "Conduence runs AI trading agents for Polymarket. Teach it your views, and agents act on news and market events within your rules, in paper or live mode.";
+  "Conduence is an AI workspace for prediction market traders: research Polymarket with live news, X and market data, and run AI agents within limits you set.";
 
 export const contactEmail = "contact@conduence.xyz";
 

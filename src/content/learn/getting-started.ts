@@ -114,6 +114,7 @@ export const whatIsConduence: Article = {
 export const gettingStarted: Article = {
   slug: "getting-started",
   title: "How to start with Conduence: guest mode, credits and agent access",
+  seoTitle: "How to start with Conduence: guest mode and credits",
   description:
     "From guest mode to your first agent: what you can do without an account, what the $20 sign-in credit covers, and how agent access and live trading open up.",
   category: "Getting started",

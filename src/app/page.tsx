@@ -8,7 +8,7 @@ import { WeMoveAsOne } from "@/components/landing/WeMoveAsOne";
 import { JsonLdScript, organizationId, websiteId } from "@/components/seo/JsonLd";
 import { homeFaq } from "@/content/home";
 import { toPlainText } from "@/content/markdown";
-import { absoluteUrl, appUrls, homeTitle, pageMetadata, siteDescription, siteName } from "@/lib/site";
+import { absoluteUrl, appUrls, homeTitle, pageMetadata, siteDescription, siteName, siteTagline } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: homeTitle,
@@ -37,7 +37,7 @@ const homeSchema = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web",
       url: appUrls.home,
-      description: siteDescription,
+      description: siteTagline,
       publisher: { "@id": organizationId },
       featureList: [
         "AI trading agents for Polymarket prediction markets",

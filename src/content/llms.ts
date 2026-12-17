@@ -2,15 +2,14 @@ import { homeFaq, howItWorksSteps } from "@/content/home";
 import { articles, learnCategories } from "@/content/learn";
 import { articleToMarkdown, faqToMarkdown, toMarkdownInline } from "@/content/markdown";
 import { staticPages } from "@/content/pages";
-import { absoluteUrl, appUrls, contactEmail, entityProfiles, siteName } from "@/lib/site";
+import { absoluteUrl, appUrls, contactEmail, entityProfiles, siteName, siteTagline } from "@/lib/site";
 
 /**
  * llms.txt (https://llmstxt.org) and llms-full.txt, generated from the same
  * content as the pages so AI agents never read a different story than people.
  */
 
-const summary =
-  "Conduence is an AI workspace for prediction market traders. You teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade Polymarket when news and market events arrive, in paper or live mode, within risk limits you set.";
+const summary = siteTagline;
 
 export const keyFacts = [
   "Venue: Polymarket. It is the only venue Conduence agents trade today.",

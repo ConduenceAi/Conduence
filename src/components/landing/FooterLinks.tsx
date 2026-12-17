@@ -25,7 +25,7 @@ const groups = [
     label: "Company",
     links: [
       { label: "Talk to the founder", href: "/talk-to-founder" },
-      { label: "Reading list", href: "/docs" },
+      { label: "Reading list", href: "/reading-list" },
       { label: "Contact", href: `mailto:${contactEmail}` },
     ],
   },

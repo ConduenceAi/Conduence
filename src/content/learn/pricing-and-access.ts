@@ -3,6 +3,7 @@ import type { Article } from "@/content/types";
 export const pricingAndCredits: Article = {
   slug: "pricing-and-credits",
   title: "Conduence pricing: free credits, Conduence Points (CP) and pay as you go",
+  seoTitle: "Conduence pricing: free credits and pay as you go",
   description:
     "Sign in for $20 of credits (valid 7 days), get $100 more when agent access is approved, then top up from $5. How Conduence Points work and what they pay for.",
   category: "Pricing and access",

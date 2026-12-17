@@ -234,7 +234,7 @@ export function Pillars() {
             className="w-full min-w-0 text-center text-[clamp(0.95rem,6vw,1.7rem)] font-normal leading-[1.15] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif] md:text-left md:text-[clamp(1.2rem,7.2cqw,2.55rem)] md:leading-[1.12]"
             aria-label="Everything you need to ship agents that trade"
           >
-            <span className="block whitespace-nowrap">Everything you need to</span>
+            <span className="block whitespace-nowrap">Everything you need to</span>{" "}
             <span className="block whitespace-nowrap">
               ship agents that <span className="italic text-black/55">trade</span>
             </span>
@@ -311,7 +311,11 @@ export function Pillars() {
 
         <div className="col-span-12 hidden min-w-0 flex-col md:col-span-7 md:mt-[clamp(1.5rem,3vw,2.5rem)] md:flex md:min-h-full">
           <div className="relative w-full min-w-0 overflow-hidden">
-            {pillars.map((pillar, i) => {
+            {/* Mounted only at md+ after hydration. The mobile cards above are
+                the one server-rendered copy of each feature, so crawlers (which
+                render at a phone viewport) no longer read every title, body and
+                image twice. The section is below the fold: no layout-shift cost. */}
+            {isDesktop && pillars.map((pillar, i) => {
               const isActive = i === active;
               return (
                 <motion.div

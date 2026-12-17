@@ -3,6 +3,7 @@ import type { Article } from "@/content/types";
 export const paperVsLive: Article = {
   slug: "paper-vs-live-trading",
   title: "Paper vs live trading on Conduence",
+  seoTitle: "Paper vs live trading for AI agents on Conduence",
   description:
     "Paper mode simulates an agent's positions and P&L on live Polymarket prices. Live mode places real orders. How they differ and what you need to go live.",
   category: "Money and risk",
@@ -77,6 +78,7 @@ export const paperVsLive: Article = {
 export const riskLimits: Article = {
   slug: "risk-limits-and-capital",
   title: "Risk limits for AI trading agents: stops, exposure caps and capital",
+  seoTitle: "AI trading agent risk limits: stops and caps",
   description:
     "The limits every Conduence agent trades within: required take-profit and stop-loss, sizing and exposure caps, liquidity floors, pausing, and how live capital works.",
   category: "Money and risk",

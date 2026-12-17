@@ -105,17 +105,6 @@ export function Nav() {
         </Link>
 
         <Link
-          href="/docs"
-          aria-current={pathname === "/docs" ? "page" : undefined}
-          className={cn(
-            "hidden items-center border-l-[2.5px] border-[#140206] px-3.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none min-[720px]:flex sm:px-4 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]",
-            pathname === "/docs" && "bg-[#f4f1ea]",
-          )}
-        >
-          Docs
-        </Link>
-
-        <Link
           href="/pricing"
           className="hidden items-center gap-2.5 border-l-[2.5px] border-[#140206] px-3.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-[#f4f1ea] focus-visible:bg-[#f4f1ea] focus-visible:outline-none min-[720px]:flex sm:px-4 sm:text-[12px] [font-family:var(--font-ui),system-ui,sans-serif]"
         >
@@ -202,14 +191,6 @@ export function Nav() {
             onClick={() => setOpen(false)}
           >
             Learn
-          </Link>
-          <Link
-            href="/docs"
-            aria-current={pathname === "/docs" ? "page" : undefined}
-            className={mobileLinkClass}
-            onClick={() => setOpen(false)}
-          >
-            Docs
           </Link>
           <Link href="/pricing" className={mobileLinkClass} onClick={() => setOpen(false)}>
             Pricing

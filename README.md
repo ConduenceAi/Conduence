@@ -2,7 +2,7 @@
 
 Marketing site and Learn hub for [Conduence](https://conduence.xyz), served at **conduence.xyz**. The product app lives at [app.conduence.xyz](https://app.conduence.xyz) in a separate repository.
 
-**Conduence** is an AI workspace for prediction market traders. You teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade Polymarket when news and market events arrive. Agents run in paper or live mode, within risk limits you set.
+**Conduence** is an AI workspace for prediction market traders. Teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade on news and market events, in paper or live mode, within limits you set.
 
 [Site](https://conduence.xyz) · [Learn](https://conduence.xyz/learn) · [Pricing](https://conduence.xyz/pricing) · [llms.txt](https://conduence.xyz/llms.txt) · [Launch app](https://app.conduence.xyz/desk)
 

@@ -35,7 +35,7 @@ export function Reasoning() {
         {/* Left half — title + cube */}
         <div>
           <h2 className="mx-auto max-w-3xl text-center text-display-lede font-bold leading-[1.12] tracking-[-0.03em] [font-family:var(--font-display),Georgia,serif] min-[720px]:mx-0 min-[720px]:text-left">
-            Trading OS for
+            Trading OS for{" "}
             <br />
             Agents and Humans
           </h2>
@@ -119,7 +119,7 @@ export function CTA() {
     >
       <div className="mx-auto w-full max-w-4xl shrink-0 text-center">
         <h2 className="text-display-cta font-display tracking-tight text-balance">
-          Trade with the agents
+          Trade with the agents{" "}
           <br />
           <span className="text-[#48A8D0]">Not against them</span>
         </h2>

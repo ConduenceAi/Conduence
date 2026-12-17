@@ -6,9 +6,9 @@ const description =
   "Outside research and essays on AI trading agents, prediction markets and the trust traders need before letting AI act for them, collected by Conduence.";
 
 export const metadata = pageMetadata({
-  title: "Reading list: research on AI, trading and trust",
+  title: "Reading list: AI, trading and trust research",
   description,
-  path: "/docs",
+  path: "/reading-list",
 });
 
 const articles = [
@@ -30,7 +30,7 @@ const articles = [
   },
 ] as const;
 
-export default function DocsPage() {
+export default function ReadingListPage() {
   return (
     <>
       <Nav />
@@ -41,7 +41,7 @@ export default function DocsPage() {
               Research &amp; perspectives
             </p>
             <h1 className="m-0 text-5xl font-normal leading-none tracking-[-0.03em] md:text-7xl">
-              Docs
+              Reading list
             </h1>
             <p className="m-0 mt-5 max-w-xl text-lg leading-relaxed text-[#626262] md:text-xl">
               A reading library on AI, trading, and the trust that connects them.

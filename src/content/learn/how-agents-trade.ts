@@ -3,6 +3,7 @@ import type { Article } from "@/content/types";
 export const howAgentsTrade: Article = {
   slug: "how-conduence-agents-trade",
   title: "How Conduence AI agents trade Polymarket, from event to order",
+  seoTitle: "How Conduence AI agents trade on Polymarket",
   description:
     "What happens when a trigger fires: the research worker looks for entries, the book worker reviews open positions, and the control plane checks limits and signs.",
   category: "How agents trade",
@@ -93,6 +94,7 @@ export const howAgentsTrade: Article = {
 export const triggers: Article = {
   slug: "triggers",
   title: "Triggers: the news, X, wallet and market events that wake an agent",
+  seoTitle: "Polymarket AI agent triggers: news, X, wallets",
   description:
     "Conduence agents wake on four trigger types: news, X posts, wallet activity and crypto market signals. What each one watches, how often, and what it costs.",
   category: "How agents trade",
@@ -168,6 +170,7 @@ export const triggers: Article = {
 export const memoryShapeBrainstorm: Article = {
   slug: "memory-shape-brainstorm",
   title: "Teach an AI trading agent your views: Shape, Brainstorm and memory",
+  seoTitle: "Teach an AI trading agent your views",
   description:
     "How Conduence learns how you think: Shape saves your beliefs to a memory graph, Brainstorm tests a thesis on live data, and agents read both before they trade.",
   category: "How agents trade",

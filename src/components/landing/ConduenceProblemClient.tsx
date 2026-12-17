@@ -397,6 +397,18 @@ export function ConduenceProblemClient() {
   const [spotOn, setSpotOn] = useState(false);
   const [spotIn, setSpotIn] = useState(false);
   const [spotLive, setSpotLive] = useState(false);
+  // One diagram, not both with CSS hiding one: the SVG labels were in the HTML
+  // twice. The server renders the phone layout (Google crawls as a phone); wide
+  // screens switch to the horizontal one after mount. Same 900px breakpoint as
+  // conduence-problem.css.
+  const [orient, setOrient] = useState<"h" | "v">("v");
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 900px)");
+    const sync = () => setOrient(mq.matches ? "v" : "h");
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const [spotRun, setSpotRun] = useState(0);
 
   useEffect(() => {
@@ -549,8 +561,7 @@ export function ConduenceProblemClient() {
               ))}
             </div>
           </div>
-          <RunDiagram orient="h" scene={scene} names={names} />
-          <RunDiagram orient="v" scene={scene} names={names} />
+          <RunDiagram key={orient} orient={orient} scene={scene} names={names} />
         </div>
       </div>
     </div>

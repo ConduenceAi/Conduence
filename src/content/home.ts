@@ -25,7 +25,7 @@ export const homeFaq: Faq[] = [
   {
     question: "What is Conduence?",
     answer:
-      "Conduence is an AI workspace for prediction market traders. You teach it your views, research markets with it, and run AI agents that trade Polymarket when news and market events arrive. [Read the overview](/learn/what-is-conduence).",
+      "Conduence is an AI workspace for prediction market traders. Teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade on news and market events, in paper or live mode, within limits you set. [Read the overview](/learn/what-is-conduence).",
   },
   {
     question: "How do Conduence agents trade on Polymarket?",

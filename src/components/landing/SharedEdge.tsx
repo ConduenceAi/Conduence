@@ -39,7 +39,7 @@ export function SharedEdge() {
             animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            You don't lose to better traders
+            You don't lose to better traders{" "}
             <span className="block">
               You lose to the{" "}
               <span className="italic text-black/55">trades you never saw</span>

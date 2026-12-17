@@ -48,7 +48,7 @@ export default function LearnRoute() {
             <p className={`m-0 mt-5 max-w-xl text-lg leading-relaxed text-[#626262] md:text-xl ${ui}`}>
               Guides to the AI trading agents Conduence runs on Polymarket: what they read, how they decide,
               what limits you set, and what it costs. For outside research on AI and trading, see the{" "}
-              <Link href="/docs" className="underline decoration-[#48A8D0] decoration-2 underline-offset-[3px]">
+              <Link href="/reading-list" className="underline decoration-[#48A8D0] decoration-2 underline-offset-[3px]">
                 reading list
               </Link>
               .

@@ -28,8 +28,14 @@ export type LearnCategory = "Getting started" | "How agents trade" | "Money and 
 
 export type Article = {
   slug: string;
-  /** H1, also the <title> before the "| Conduence" suffix. Phrase it the way people search. */
+  /** H1, and the <title> when there is no `seoTitle`. Phrase it the way people search. */
   title: string;
+  /**
+   * Shorter <title> for search results when `title` would render over 60
+   * characters. A title that names Conduence is used as-is; any other gets
+   * " | Conduence" (12 characters) appended. See `learnPageTitle`.
+   */
+  seoTitle?: string;
   /** Meta description and the summary under the H1. 120–160 characters. */
   description: string;
   category: LearnCategory;

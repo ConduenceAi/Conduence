@@ -35,6 +35,16 @@ export function getArticle(slug: string): Article | undefined {
   return articles.find((article) => article.slug === slug);
 }
 
+/**
+ * The article's <title>: `seoTitle` when set, else `title`. A title that
+ * already names Conduence is used as-is (absolute), so it never ends in
+ * "on Conduence | Conduence"; any other gets the " | Conduence" suffix.
+ */
+export function learnPageTitle(article: Article): { title: string; absolute: boolean } {
+  const title = article.seoTitle ?? article.title;
+  return { title, absolute: title.includes("Conduence") };
+}
+
 export function articleWordCount(article: Article): number {
   const text = [
     article.intro,

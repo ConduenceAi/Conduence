@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CTA } from "@/components/landing/Sections";
 import { Nav } from "@/components/landing/Nav";
 import { ArticleView } from "@/components/learn/ArticleView";
-import { articles, getArticle } from "@/content/learn";
+import { articles, getArticle, learnPageTitle } from "@/content/learn";
 import { pageMetadata } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
@@ -19,8 +19,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
+  const { title, absolute } = learnPageTitle(article);
   return pageMetadata({
-    title: article.title,
+    title,
+    absoluteTitle: absolute,
     description: article.description,
     path: `/learn/${article.slug}`,
     type: "article",
