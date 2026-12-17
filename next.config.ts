@@ -15,15 +15,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    // Plain-text copies of the Learn pages for AI crawlers. noindex keeps them
-    // out of Google results (they duplicated the pages they summarise) without
-    // stopping anyone from fetching them.
-    const llmFiles = ["/llms.txt", "/llms-full.txt", "/llm.txt"].map((source) => ({
+    // Keep text summaries and fonts fetchable while excluding them from search results.
+    const noIndexFiles = [
+      "/llms.txt",
+      "/llms-full.txt",
+      "/llm.txt",
+      "/_next/static/media/:filename.woff2",
+    ].map((source) => ({
       source,
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     }));
     return [
-      ...llmFiles,
+      ...noIndexFiles,
       {
         // File names are not hashed, so cache for a week, not "immutable".
         source: "/images/:path*",
