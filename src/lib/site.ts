@@ -57,8 +57,15 @@ export function getSiteUrl(): string {
 
 export const siteUrl = getSiteUrl();
 
-/** Official profiles shown as footer icons. Add X or YouTube once the account is confirmed. */
+/** The official X account (confirmed 2026-12-17: links conduence.xyz). Sets twitter:site. */
+export const xHandle = "@ConduenceSi";
+
+/**
+ * Official profiles shown as footer icons. There is no YouTube channel yet
+ * (checked 2026-12-17); add it here once it exists and links back.
+ */
 export const socialProfiles = [
+  { label: "X", href: "https://x.com/ConduenceSi" },
   { label: "Telegram", href: "https://t.me/conduencehq" },
   { label: "Discord", href: "https://discord.gg/BK7x57P5r" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/conduenceai" },
@@ -131,6 +138,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: xHandle,
       title: fullTitle,
       description,
       images: [ogImage.url],

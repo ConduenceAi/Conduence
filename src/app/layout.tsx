@@ -4,7 +4,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { GoogleOneTap } from "@/components/GoogleOneTap";
 import { GoogleTagManager } from "@/components/seo/GoogleTagManager";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { homeTitle, ogImage, siteDescription, siteName, siteUrl } from "@/lib/site";
+import { homeTitle, ogImage, siteDescription, siteName, siteUrl, xHandle } from "@/lib/site";
 
 import { Providers } from "./providers";
 import "./globals.css";
@@ -83,6 +83,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: xHandle,
     title: homeTitle,
     description: siteDescription,
     images: [ogImage.url],
