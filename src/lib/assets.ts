@@ -1,4 +1,3 @@
-export const heroBgSrc = "/images/hero_bg.webp";
 export const heroCloudsSrc = {
   src: "/images/hero-section.png",
 };

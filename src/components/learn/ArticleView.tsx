@@ -5,7 +5,7 @@ import { JsonLdScript, organizationId, websiteId } from "@/components/seo/JsonLd
 import { toPlainText } from "@/content/markdown";
 import { articleWordCount, getArticle } from "@/content/learn";
 import type { Article } from "@/content/types";
-import { absoluteUrl, appUrls } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 const ui = "[font-family:var(--font-ui),system-ui,sans-serif]";
 
@@ -160,18 +160,17 @@ export function ArticleView({ article }: { article: Article }) {
 
         <aside className="mt-16 border-[2.5px] border-[#140206] bg-[#d7f0f8] p-6 shadow-[5px_5px_0_0_#140206] md:p-8">
           <p className="m-0 text-[1.6rem] leading-tight tracking-[-0.02em] [font-family:var(--font-display),Georgia,serif]">
-            Try Conduence
+            Get early access
           </p>
           <p className={`m-0 mt-3 text-[1rem] leading-relaxed text-black/75 ${ui}`}>
-            Look around the app as a guest, or sign in to get $20 of credits to try it. Agents that trade
-            open after your account is approved.
+            Conduence is in private beta. Join the waitlist for early access to trading agents.
           </p>
           <div className={`mt-5 flex flex-wrap gap-3 text-[12px] font-medium uppercase tracking-[0.12em] ${ui}`}>
             <a
-              href={appUrls.guest}
+              href="#cta"
               className="inline-flex h-11 items-center border-[2.5px] border-[#140206] bg-[#48A8D0] px-4 transition-colors hover:bg-[#3b96bc]"
             >
-              Launch app
+              Join waitlist
             </a>
             <Link
               href="/talk-to-founder"

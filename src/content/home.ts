@@ -20,56 +20,45 @@ export const howItWorksSteps = [
   },
 ] as const;
 
-/** Homepage FAQ. Rendered visibly and as FAQPage JSON-LD from the same data. */
+/**
+ * Homepage FAQ: the few questions people ask first. Rendered visibly and as
+ * FAQPage JSON-LD from the same data. The longer answers live in Learn, and
+ * the Conduent disambiguation is in JsonLd, llms.txt and Getting started.
+ */
 export const homeFaq: Faq[] = [
   {
     question: "What is Conduence?",
     answer:
-      "Conduence is an AI workspace for prediction market traders. Teach it your views, research Polymarket markets with live news, X and market data, and run AI agents that trade on news and market events, in paper or live mode, within limits you set. [Read the overview](/learn/what-is-conduence).",
+      "An AI workspace for prediction market traders. You teach it how you read markets, research Polymarket with live news, X and market data, and run agents that trade on events in paper or live mode, inside limits you set. [Read the overview](/learn/what-is-conduence).",
   },
   {
-    question: "How do Conduence agents trade on Polymarket?",
+    question: "How do I get access?",
     answer:
-      "An agent sleeps until one of its triggers fires. It then researches the event, reasons over your saved views, and decides whether to open new positions or exit open ones. Conduence checks the decision against the agent's capital and limits before any order is signed. [See the full loop](/learn/how-conduence-agents-trade).",
+      "Conduence is invite-only during the private beta. Create an account with an invite code someone shared with you, or [join the waitlist](/#cta) for early access.",
   },
   {
-    question: "What events can wake an agent?",
+    question: "How does an agent decide to trade?",
     answer:
-      "Four kinds of trigger: news from 63 sources, posts and activity from X accounts you choose, trades by a Polymarket or Hyperliquid wallet, and crypto market signals such as price, funding and open interest. [Triggers explained](/learn/triggers).",
+      "It sleeps until a trigger fires: news from 63 sources, a post from an X account you pick, a trade by a wallet you follow, or a crypto market signal. Then it researches the event, weighs it against your saved views, and decides whether to open a position, exit one, or do nothing. [See the full loop](/learn/how-conduence-agents-trade).",
   },
   {
-    question: "Do I have to approve every trade?",
+    question: "Can I try it without real money?",
     answer:
-      "No. In live mode an agent places orders on its own, within the limits you set. You can pause it, edit its take-profit and stop-loss levels, or close a position at any time, and Telegram alerts tell you when it acts.",
+      "Yes. Every agent starts in paper mode, which tracks positions and P&L on live Polymarket prices without placing real orders. Going live is a separate step you take. [Paper vs live](/learn/paper-vs-live-trading).",
   },
   {
-    question: "Can I test an agent without risking money?",
+    question: "How is risk kept in check?",
     answer:
-      "Yes. Every agent starts in paper mode, which simulates positions and P&L on live Polymarket prices. Going live is a separate step. [Paper vs live](/learn/paper-vs-live-trading).",
+      "Every entry needs a take-profit and a stop-loss, positions are capped per trade, and total exposure is capped at half the agent's capital by default. You can pause an agent or close a position at any time. Agents can still lose money, so set limits you are comfortable losing within. [All risk limits](/learn/risk-limits-and-capital).",
   },
   {
-    question: "What stops an agent from taking too much risk?",
+    question: "Who holds my money?",
     answer:
-      "Every entry needs a take-profit and a stop-loss. Positions are sized with fractional Kelly and capped per trade, total exposure is capped at half the agent's capital by default, and thin or illiquid markets are skipped. [All risk limits](/learn/risk-limits-and-capital).",
+      "Your money sits in a Polymarket Deposit Wallet protected by Privy. Even we don't hold your keys: they are generated and kept inside Privy's secure enclave and never reach Conduence's servers. Agents can't move funds on their own, and withdrawals only go to the one address you bind. [Wallet and custody](/learn/wallet-and-custody).",
   },
   {
-    question: "Where is my trading money held?",
+    question: "What does it cost?",
     answer:
-      "In a Polymarket Deposit Wallet that Conduence creates for you through Privy. Agents never hold wallet keys; only Conduence's control plane signs orders, and withdrawals go to one address you bind. [Wallet and custody](/learn/wallet-and-custody).",
-  },
-  {
-    question: "How much does Conduence cost?",
-    answer:
-      "Signing in gives you $20 of credits for 7 days, and approved agent access adds $100. After that you top up from $5 and pay only for what you run. There is no monthly fee and no cut of your trades. [Pricing](/pricing).",
-  },
-  {
-    question: "Is Conduence related to Conduent?",
-    answer:
-      "No. Conduence (conduence.xyz) is an independent AI trading agent platform for prediction markets. It has no connection to Conduent Inc., the business services company, or to Atlassian Confluence.",
-  },
-  {
-    question: "Does Conduence guarantee profits?",
-    answer:
-      "No. Agents can and do lose money, and prediction market positions can go to zero. Start in paper mode and set limits you are comfortable losing within.",
+      "A new account gets $20 of credits for 7 days, and approved agent access adds $100. After that you top up from $5 and pay only for what you run. No monthly fee, no cut of your trades. [Pricing](/pricing).",
   },
 ];

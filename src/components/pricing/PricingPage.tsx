@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { appUrls } from "@/lib/site";
-
 const ACCENT = "#48A8D0";
 const INK = "#140206";
 const LINE = "rgba(20,2,6,0.12)";
@@ -14,8 +12,8 @@ const PLANS = [
     eyebrow: "Start free",
     tone: "accent" as const,
     summary: "$20 of credits when you sign in, valid for 7 days. $100 more when your agent access is approved.",
-    cta: "Launch app",
-    href: appUrls.guest,
+    cta: "Join waitlist",
+    href: "#cta",
     includesLabel: "Includes:",
     includes: [
       "$20 in credits at sign-in, valid 7 days",

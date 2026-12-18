@@ -35,6 +35,19 @@ function loadGoogleScript(): Promise<void> {
   });
 }
 
+/**
+ * Google answers One Tap only on an Authorized JavaScript origin of the
+ * client, and only https://conduence.xyz is one. Anywhere else (localhost,
+ * Vercel previews) the box would end in "Error 400: origin_mismatch", and the
+ * login could not reach the app anyway: the handoff cookie lives on
+ * .conduence.xyz. Add an origin in Google Cloud Console before listing it here.
+ */
+const ONE_TAP_HOSTS = new Set(["conduence.xyz"]); // www 301s to the apex
+
+function isRegisteredOrigin(): boolean {
+  return window.location.protocol === "https:" && ONE_TAP_HOSTS.has(window.location.hostname);
+}
+
 function randomNonce(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
@@ -50,12 +63,13 @@ async function sha256Hex(text: string): Promise<string> {
  * Google's "Continue as …" box (One Tap), top right. It lists the Google
  * accounts signed in to this browser; picking one signs the visitor in to
  * Conduence and the app picks the login up on its next load. Hidden when
- * someone is already signed in. If Google's script is blocked, the Login
- * button still works.
+ * someone is already signed in. The site has no Login button; this box is
+ * how we keep the emails of visitors who pick an account. The app asks those
+ * new accounts for an invite code before it opens.
  */
 export function GoogleOneTap() {
   useEffect(() => {
-    if (readAccount()) return;
+    if (!isRegisteredOrigin() || readAccount()) return;
     let cancelled = false;
 
     (async () => {
